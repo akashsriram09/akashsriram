@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500&display=swap">
 <title>Akash Sriram</title>
-<meta name="claude:search" content="A personal portfolio landing page with a sage-green bank-card style hero showing the name Akash Sriram, similar to a Revolut card. Scrolling reveals About, Experience timeline, Projects, Stack, Certifications and Contact sections in soft green and white, with rings, grid and line patterns in the background.">
+<meta name="claude:search" content="A landing page with a sage-green card, like a modern bank card with a chip, showing the name Akash Sriram in soft white lettering. The card and name scroll up together with the page. Similar to a Revolut card.">
 <style>
 :root{
   --ink:#16231c; --muted:#5b6b62;
@@ -48,6 +48,19 @@ body{background:#fff;color:var(--ink);font-family:"Aeonik Pro","Aeonik","Hanken 
   font-size:calc(var(--w) * .076);font-weight:500;letter-spacing:-.025em;line-height:1;white-space:nowrap;
   color:#f3f5ef;text-shadow:0 1px 1px rgba(20,50,35,.12);
 }
+/* shiny light streak sweeping across the card, like light catching a metal card or a CD */
+.shine{position:absolute;top:-15%;bottom:-15%;left:0;width:30%;z-index:2;pointer-events:none;mix-blend-mode:screen;
+  transform:translateX(-160%) skewX(-9deg);will-change:transform;animation:sweep 6s cubic-bezier(.45,.05,.25,1) infinite;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(190,255,232,.10) 26%,rgba(255,255,255,.30) 44%,rgba(255,255,255,.85) 50%,rgba(255,244,220,.30) 56%,rgba(255,236,200,.10) 74%,rgba(255,255,255,0) 100%)}
+.shine::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 1px);width:2px;
+  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.95) 22%,rgba(255,255,255,.95) 78%,rgba(255,255,255,0));
+  box-shadow:0 0 10px 2px rgba(255,255,255,.55),0 0 28px 6px rgba(200,255,235,.35)}
+.shine::after{content:"";position:absolute;top:0;bottom:0;left:76%;width:1px;
+  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.7) 30%,rgba(255,255,255,.7) 70%,rgba(255,255,255,0));
+  box-shadow:0 0 6px 1px rgba(255,255,255,.4)}
+@keyframes sweep{0%{transform:translateX(-160%) skewX(-9deg)}66.67%,100%{transform:translateX(400%) skewX(-9deg)}}
+@media (prefers-reduced-motion:reduce){.shine{animation:none;display:none}}
 .t{position:absolute;margin:0;z-index:1;font-size:calc(var(--w) * .031);font-weight:400;line-height:1.27;letter-spacing:-.005em;color:#f3f5ef;text-shadow:0 1px 1px rgba(20,50,35,.12);white-space:nowrap}
 .t.tl{left:5.4%;top:4.6%;text-align:left}
 .t.tr{right:5.4%;top:4.6%;text-align:right}
@@ -75,91 +88,6 @@ body{background:#fff;color:var(--ink);font-family:"Aeonik Pro","Aeonik","Hanken 
 .after h2{margin:0 0 12px;font-size:clamp(32px,6vw,64px);font-weight:500;letter-spacing:-.025em}
 .after p{margin:0;color:var(--muted);font-size:18px}
 </style>
-<style>
-/* ===== New sections ===== */
-:root{--sage:#86b19a;--mid:#5f9078;--deep:#4f8168;--mist:#f2f7f4;--line:rgba(22,35,28,.1)}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-.sec{position:relative;overflow:hidden;padding:clamp(72px,12vh,130px) 24px}
-.sec>.in{position:relative;z-index:1;max-width:1040px;margin:0 auto}
-.sec.alt{background:var(--mist)}
-.bg{position:absolute;inset:0;pointer-events:none;z-index:0}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--deep);letter-spacing:.04em;text-transform:uppercase;margin:0 0 14px}
-.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--mid)}
-.sec h2{margin:0 0 14px;font-size:clamp(30px,5vw,52px);font-weight:500;letter-spacing:-.025em;line-height:1.05}
-.lead{margin:0 0 44px;max-width:560px;color:var(--muted);font-size:18px;line-height:1.55}
-.panel{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 20px 40px -28px rgba(20,50,35,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.panel:hover{transform:translateY(-4px);box-shadow:0 28px 50px -26px rgba(20,50,35,.45)}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0) * 90ms)}
-.rv.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
-
-/* About: concentric rings */
-#about{margin-top:-60px;padding-top:70px}
-#about .bg{background:repeating-radial-gradient(circle at 100% 0,transparent 0 38px,rgba(95,144,120,.16) 38px 39px);-webkit-mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 62%);mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 62%)}
-.about{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:start}
-.about p{margin:0 0 16px;font-size:18px;line-height:1.65;color:var(--muted)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.stat b{display:block;font-size:34px;font-weight:500;letter-spacing:-.03em;color:var(--deep)}
-.stat span{font-size:14px;color:var(--muted)}
-.stat.dark{background:linear-gradient(135deg,#6c9d84,#4f8168);border:0}
-.stat.dark b,.stat.dark span{color:#f3f5ef}
-@media (min-width:900px){.about .stats{margin-top:-150px}}
-@media (max-width:760px){.about{grid-template-columns:1fr}}
-
-/* Experience: plus-grid + timeline */
-#experience .bg{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 25%,#000 70%,transparent);opacity:.7}
-.tl{position:relative;padding-left:34px}
-.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--sage),rgba(134,177,154,.15))}
-.job{position:relative;margin-bottom:18px}
-.job::before{content:"";position:absolute;left:-34px;top:30px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--mid);box-shadow:0 0 0 6px rgba(134,177,154,.22)}
-.job .when{font-size:13px;color:var(--deep);letter-spacing:.04em;text-transform:uppercase}
-.job h3{margin:6px 0 2px;font-size:22px;font-weight:500;letter-spacing:-.02em}
-.job .org{color:var(--muted);font-size:16px;margin-bottom:12px}
-.job ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.6;font-size:16px}
-
-/* Projects: diagonal lines */
-#projects .bg{background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(95,144,120,.1) 14px 15px);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000,transparent)}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.proj{padding:0;overflow:hidden}
-.thumb{height:150px;position:relative;background:linear-gradient(125deg,#86b19a,#4f8168)}
-.thumb::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 80% 120%,transparent 0 16px,rgba(255,255,255,.22) 16px 17px)}
-.thumb.b{background:linear-gradient(125deg,#a9cbb8,#5f9078)}
-.thumb.c{background:linear-gradient(125deg,#6c9d84,#2f5a46)}
-.thumb em{position:absolute;left:18px;bottom:14px;font-style:normal;font-size:13px;color:#f3f5ef;background:rgba(255,255,255,.2);padding:5px 11px;border-radius:99px}
-.proj .body{padding:22px 24px 26px}
-.proj h3{margin:0 0 8px;font-size:21px;font-weight:500;letter-spacing:-.02em}
-.proj p{margin:0 0 16px;color:var(--muted);line-height:1.55;font-size:15.5px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tag{font-size:13px;padding:6px 12px;border-radius:99px;background:rgba(134,177,154,.2);color:var(--deep)}
-
-/* Stack: soft waves */
-#stack .bg{background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(95,144,120,.13) 22px 23px);-webkit-mask-image:linear-gradient(90deg,#000,transparent 45%,transparent 55%,#000);mask-image:linear-gradient(90deg,#000,transparent 45%,transparent 55%,#000)}
-.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.stack h3{margin:0 0 14px;font-size:16px;font-weight:500;color:var(--deep);letter-spacing:.03em;text-transform:uppercase}
-.chip{display:inline-block;margin:0 8px 10px 0;padding:9px 15px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:15px;transition:background .2s,color .2s,transform .2s}
-.chip:hover{background:var(--mid);color:#fff;transform:translateY(-2px)}
-
-/* Certifications: glow blobs */
-#certifications .bg{background:radial-gradient(circle 280px at 12% 25%,rgba(134,177,154,.35),transparent 70%),radial-gradient(circle 340px at 90% 80%,rgba(134,177,154,.3),transparent 70%)}
-.cert{display:flex;gap:16px;align-items:flex-start}
-.seal{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#f3f5ef;font-size:20px;background:radial-gradient(circle at 30% 25%,#9cc4ae,#4f8168);box-shadow:0 0 0 5px rgba(134,177,154,.25),inset 0 1px 0 rgba(255,255,255,.5)}
-.cert h3{margin:0 0 4px;font-size:18px;font-weight:500;letter-spacing:-.01em}
-.cert p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
-
-/* Contact */
-.cta{position:relative;overflow:hidden;border-radius:30px;padding:clamp(34px,6vw,64px);color:#f3f5ef;background:radial-gradient(ellipse 50% 50% at 8% 5%,rgba(150,190,168,.9),transparent 70%),linear-gradient(125deg,#6c9d84,#4f8168 60%,#3f6f58);box-shadow:0 40px 70px -40px rgba(20,50,35,.6)}
-.cta::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 100% 100%,transparent 0 30px,rgba(255,255,255,.14) 30px 31px);-webkit-mask-image:radial-gradient(circle at 100% 100%,#000,transparent 65%);mask-image:radial-gradient(circle at 100% 100%,#000,transparent 65%)}
-.cta>*{position:relative}
-.cta h2{color:#f3f5ef;max-width:560px}
-.cta p{margin:0 0 30px;max-width:480px;line-height:1.55;font-size:18px;color:rgba(243,245,239,.85)}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:14px 24px;border-radius:99px;font-size:16px;font-weight:500;text-decoration:none;transition:transform .25s,background .25s}
-.btn.p{background:#fff;color:var(--ink)}
-.btn.s{border:1px solid rgba(255,255,255,.6);color:#fff}
-.btn:hover{transform:translateY(-3px)}
-.btn.s:hover{background:rgba(255,255,255,.15)}
-footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:14px}
-</style>
 </head>
 <body>
 <nav class="nav" id="nav" aria-label="Main">
@@ -175,6 +103,7 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
 <section class="hero">
   <canvas class="dots" id="dots" aria-hidden="true"></canvas>
   <div class="card">
+    <div class="shine" aria-hidden="true"></div>
     <h1 class="name">Akash Sriram</h1>
     <p class="t tl">+91 70945 60060<br>iakashsriram@gmail.com</p>
     <p class="t tr">Analyst<br>HCLTech</p>
@@ -183,108 +112,12 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
   </div>
   <div class="hint" id="hint">Scroll down<i></i></div>
 </section>
-<section class="sec" id="about">
-  <div class="bg"></div>
-  <div class="in">
-    <p class="eyebrow rv">About</p>
-    <h2 class="rv">Keeping systems calm,<br>building what’s next.</h2>
-    <p class="lead rv">Placeholder intro. A short line about what you do and what you care about.</p>
-    <div class="about">
-      <div class="rv">
-        <p>This is dummy text. Write two or three sentences about your background, how you solve problems, and the kind of work you want to do more of.</p>
-        <p>A second paragraph can cover what you’re learning right now and what you do outside of work.</p>
-      </div>
-      <div class="stats">
-        <div class="panel stat rv" style="--d:1"><b>3+</b><span>Years of experience</span></div>
-        <div class="panel stat dark rv" style="--d:2"><b>10+</b><span>Projects built</span></div>
-        <div class="panel stat rv" style="--d:3"><b>5k+</b><span>Tickets resolved</span></div>
-        <div class="panel stat rv" style="--d:4"><b>1</b><span>Cloud certification</span></div>
-      </div>
-    </div>
+<section class="after">
+  <div>
+    <h2>Hello, I’m Akash Sriram.</h2>
+    <p>Thanks for scrolling.</p>
   </div>
 </section>
-
-<section class="sec alt" id="experience">
-  <div class="bg"></div>
-  <div class="in">
-    <p class="eyebrow rv">Experience</p>
-    <h2 class="rv">Where I’ve worked</h2>
-    <p class="lead rv">Dummy timeline. Replace roles, dates and bullet points with your own.</p>
-    <div class="tl">
-      <article class="job panel rv">
-        <div class="when">2023 – Present</div>
-        <h3>Analyst</h3>
-        <div class="org">Company Name · Chennai</div>
-        <ul><li>Placeholder: handled escalated tickets and customer calls.</li><li>Placeholder: improved resolution time with better documentation.</li></ul>
-      </article>
-      <article class="job panel rv" style="--d:1">
-        <div class="when">2022 – 2023</div>
-        <h3>Intern</h3>
-        <div class="org">Another Company · Remote</div>
-        <ul><li>Placeholder: supported the team with daily support operations.</li><li>Placeholder: learned the tools and processes.</li></ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="projects">
-  <div class="bg"></div>
-  <div class="in">
-    <p class="eyebrow rv">Projects</p>
-    <h2 class="rv">Things I’ve built</h2>
-    <p class="lead rv">Three sample cards. Swap in real names, descriptions and links.</p>
-    <div class="grid3">
-      <article class="panel proj rv"><div class="thumb"><em>Automation</em></div><div class="body"><h3>Project One</h3><p>A short dummy description of what this project does and why it matters.</p><div class="tags"><span class="tag">Python</span><span class="tag">API</span></div></div></article>
-      <article class="panel proj rv" style="--d:1"><div class="thumb b"><em>Cloud</em></div><div class="body"><h3>Project Two</h3><p>Another placeholder description. Mention the problem and the result.</p><div class="tags"><span class="tag">Azure</span><span class="tag">Linux</span></div></div></article>
-      <article class="panel proj rv" style="--d:2"><div class="thumb c"><em>Tools</em></div><div class="body"><h3>Project Three</h3><p>One more sample card to show how the layout looks with three items.</p><div class="tags"><span class="tag">Bash</span><span class="tag">Git</span></div></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="sec alt" id="stack">
-  <div class="bg"></div>
-  <div class="in">
-    <p class="eyebrow rv">Stack</p>
-    <h2 class="rv">Tools I work with</h2>
-    <p class="lead rv">Sample groups. Hover over a chip to see the effect.</p>
-    <div class="stack">
-      <div class="panel rv"><h3>Cloud</h3><span class="chip">Azure</span><span class="chip">Entra ID</span><span class="chip">Networking</span></div>
-      <div class="panel rv" style="--d:1"><h3>Systems</h3><span class="chip">Linux</span><span class="chip">Windows Server</span><span class="chip">Firewalls</span></div>
-      <div class="panel rv" style="--d:2"><h3>Code</h3><span class="chip">Python</span><span class="chip">Bash</span><span class="chip">Git</span></div>
-      <div class="panel rv" style="--d:3"><h3>Learning</h3><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">CI/CD</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="certifications">
-  <div class="bg"></div>
-  <div class="in">
-    <p class="eyebrow rv">Certifications</p>
-    <h2 class="rv">Credentials</h2>
-    <p class="lead rv">Dummy badges. Add real names, issuers and dates.</p>
-    <div class="grid3">
-      <div class="panel cert rv"><div class="seal">✓</div><div><h3>Certification One</h3><p>Issuer Name<br>Valid 2026 – 2027</p></div></div>
-      <div class="panel cert rv" style="--d:1"><div class="seal">★</div><div><h3>Certification Two</h3><p>Issuer Name<br>Issued 2025</p></div></div>
-      <div class="panel cert rv" style="--d:2"><div class="seal">◆</div><div><h3>Certification Three</h3><p>Issuer Name<br>In progress</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec alt" id="contact">
-  <div class="in">
-    <div class="cta rv">
-      <p class="eyebrow" style="color:#f3f5ef">Contact</p>
-      <h2>Let’s build something together.</h2>
-      <p>Open to new roles and interesting conversations. Say hello anytime.</p>
-      <div class="btns">
-        <a class="btn p" href="mailto:iakashsriram@gmail.com">Send an email</a>
-        <a class="btn s" href="tel:+917094560060">Call me</a>
-      </div>
-    </div>
-  </div>
-</section>
-<footer>© 2026 Akash Sriram · Chennai, India</footer>
-
 <script>
 (function(){
   var h=document.getElementById('hint'),t=false;
@@ -316,19 +149,11 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
 <script>
 (function(){
   // Part 2 reached -> the menu slides down from the top; scrolling back to part 1 hides it again
-  var nav=document.getElementById('nav'),p2=document.getElementById('about'),t=false;
+  var nav=document.getElementById('nav'),p2=document.querySelector('.after'),t=false;
   function chk(){t=false;nav.classList.toggle('show',p2.getBoundingClientRect().top<window.innerHeight*0.55)}
   window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(chk)}},{passive:true});
   window.addEventListener('resize',chk);
   chk();
-})();
-</script>
-<script>
-(function(){
-  var els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
-  els.forEach(function(e){io.observe(e)});
 })();
 </script>
 </body>
