@@ -290,6 +290,13 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
   #about{padding-top:72px}
 }
 </style>
+<style>
+/* Touch devices: native scroll-snap (Card -> About -> Experience), handled by the browser so it stays smooth */
+@media (pointer:coarse){
+  html.snap{scroll-snap-type:y mandatory;scroll-padding-top:0}
+  .hero,#about,#experience{scroll-snap-align:start;scroll-snap-stop:always}
+}
+</style>
 </head>
 <body>
 <nav class="nav" id="nav" aria-label="Main">
@@ -502,6 +509,15 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
   var ab=document.getElementById('about'),ex=document.getElementById('experience');
   var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=reduce?1:1000;
   var busy=false,lockUntil=0,ty=null,lastWheel=0,blockStream=false;
+  // Phones / tablets: no JS scroll animation. The browser's native snap is used until Experience, then scrolling is free.
+  if(window.matchMedia('(pointer:coarse)').matches){
+    var root=document.documentElement,tk=false;
+    var sn=function(){tk=false;root.classList.toggle('snap',window.scrollY<=top(ex)+20)};
+    window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(sn)}},{passive:true});
+    window.addEventListener('resize',sn);
+    sn();
+    return;
+  }
   function top(el){return el.getBoundingClientRect().top+window.scrollY}
   function stops(){
     var vh=window.innerHeight,at=top(ab),ah=ab.offsetHeight,s=[0,at];
