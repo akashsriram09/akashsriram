@@ -216,6 +216,18 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
   #stack::before{background:linear-gradient(180deg,rgba(18,15,13,.6),rgba(18,15,13,.85))}
 }
 </style>
+<style>
+/* ===== Smooth scrolling on phones/tablets ===== */
+@media (max-width:900px),(hover:none){
+  .panel,#stack .panel,.badge,#about .btn.s{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .panel{background:rgba(255,255,255,.95)}
+  #stack .panel{background:rgba(18,15,13,.78)}
+  .badge{background:rgba(22,25,22,.9)}
+  .orb{animation:none!important}
+  #stack .bg{filter:none}
+  .panel,.rv{will-change:auto}
+}
+</style>
 </head>
 <body>
 <nav class="nav" id="nav" aria-label="Main">
@@ -385,6 +397,7 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
   if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var card=document.querySelector('.card'),cur=0,tgt=0;
   function loop(t){
+    if(window.scrollY>window.innerHeight*1.2){requestAnimationFrame(loop);return}
     cur+=(tgt-cur)*0.06;
     card.style.setProperty('--mx',(cur+Math.sin(t/1700)*0.07).toFixed(4));
     card.style.setProperty('--fy',(Math.sin(t/2300)*4).toFixed(2)+'px');
@@ -404,6 +417,8 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
 })();
 (function(){
   // One scroll gesture glides to the next section: Card -> About -> Experience. After Experience, scrolling is normal.
+  // Phones and touch screens use normal native scrolling; the glide is for mouse/trackpad only.
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   var ab=document.getElementById('about'),ex=document.getElementById('experience');
   var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=reduce?1:1000;
   var busy=false,lockUntil=0,ty=null,lastWheel=0,blockStream=false;
