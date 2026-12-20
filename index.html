@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500&family=Michroma&display=swap">
 <title>Akash Sriram</title>
 <meta name="claude:search" content="A personal portfolio landing page with a sage-green bank-card style hero showing the name Akash Sriram, similar to a Revolut card. Scrolling reveals About, Experience timeline, Projects, Stack, Certifications and Contact sections in soft green and white, with rings, grid and line patterns in the background.">
 <style>
@@ -177,6 +177,94 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .btn.s:hover{background:rgba(255,255,255,.15)}
 footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:14px}
 </style>
+<style>
+/* ===== About: dark portrait theme (this section only) ===== */
+#about{margin-top:0;padding:clamp(90px,14vh,140px) 24px 56px;background:#161916;color:#f3f5ef}
+#about::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 45% 60% at 78% 32%,rgba(95,144,120,.3),transparent 70%)}
+#about .eyebrow{color:#86b19a}
+#about .eyebrow::before{background:#86b19a}
+.about-d{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;min-height:min(68vh,620px)}
+#about h2{font-family:"Michroma","Aeonik Pro","Hanken Grotesk",Arial,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(22px,3.1vw,42px);line-height:1.18;letter-spacing:.01em;margin:0 0 26px;color:#f3f5ef}
+#about .copy p{color:rgba(243,245,239,.62);font-size:15px;line-height:1.7;max-width:470px;margin:0 0 14px}
+#about .btns{margin-top:30px;gap:12px}
+#about .btn{border-radius:6px;padding:13px 22px;font-size:14px}
+#about .btn.p{background:#f3f5ef;color:#161916}
+#about .btn.s{border:1px solid rgba(243,245,239,.35);color:#f3f5ef}
+#about .btn.s:hover{background:rgba(243,245,239,.1)}
+.ph{position:relative;justify-self:end;width:min(100%,520px);aspect-ratio:4/5;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 58%,transparent 100%),linear-gradient(90deg,transparent 0,#000 24%,#000 76%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 58%,transparent 100%),linear-gradient(90deg,transparent 0,#000 24%,#000 76%,transparent 100%);mask-composite:intersect}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(1) brightness(0.65) contrast(1.08)}
+.stats-d{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center;margin-top:30px;padding-top:34px;border-top:1px solid rgba(243,245,239,.12)}
+.stats-d b{display:block;margin-bottom:8px;font-family:"Michroma","Aeonik Pro","Hanken Grotesk",Arial,sans-serif;font-weight:400;font-size:clamp(22px,3.2vw,42px);letter-spacing:.02em;color:#f3f5ef}
+.stats-d b i{font-style:normal;color:#86b19a}
+.stats-d span{font-size:13px;color:rgba(243,245,239,.55)}
+@media (max-width:760px){
+  .about-d{grid-template-columns:1fr;min-height:0}
+  .ph{justify-self:center;width:min(86%,420px)}
+  .stats-d{grid-template-columns:1fr 1fr;row-gap:26px}
+}
+</style>
+<style>
+/* ===== About: red accents ===== */
+#about{--red:#e5383b}
+#about::before{background:radial-gradient(ellipse 42% 56% at 72% 42%,rgba(229,56,59,.30),transparent 70%),radial-gradient(ellipse 45% 60% at 84% 26%,rgba(95,144,120,.22),transparent 70%)}
+#about .eyebrow{color:var(--red)}
+#about .eyebrow::before{background:var(--red)}
+#about h2 .r{color:var(--red)}
+#about .btn.p{transition:transform .25s,background .25s,color .25s}
+#about .btn.p:hover{background:var(--red);color:#fff}
+.stats-d b i{color:var(--red)}
+.stats-d{position:relative}
+.stats-d::before{content:"";position:absolute;left:0;top:-1px;width:72px;height:2px;background:var(--red);box-shadow:0 0 14px rgba(229,56,59,.8)}
+.phw{position:relative;justify-self:end;width:min(100%,520px)}
+.phw .ph{position:relative;z-index:1;width:100%}
+.ring{position:absolute;z-index:0;left:50%;top:42%;width:96%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(229,56,59,.4);animation:orbit 16s linear infinite}
+.ring::before{content:"";position:absolute;inset:9%;border-radius:50%;border:1px dashed rgba(229,56,59,.22)}
+.ring::after{content:"";position:absolute;top:-5px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px 3px rgba(229,56,59,.75)}
+@keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.badge{position:absolute;z-index:3;left:-3%;bottom:22%;display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:99px;font-size:13px;color:#f3f5ef;background:rgba(22,25,22,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(243,245,239,.14);box-shadow:0 14px 30px -14px rgba(0,0,0,.7);white-space:nowrap}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(229,56,59,.7);animation:ping 2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(229,56,59,.65)}100%{box-shadow:0 0 0 10px rgba(229,56,59,0)}}
+@media (max-width:760px){.phw{justify-self:center;width:min(86%,420px)}.badge{left:2%}}
+@media (prefers-reduced-motion:reduce){.ring,.badge i{animation:none}}
+</style>
+<style>
+/* ===== About: solar-system orbits behind the photo, smaller photo, badge position ===== */
+.ring{display:none}
+.phw{width:min(100%,500px)}
+.orb{position:absolute;z-index:0;left:50%;top:36%;width:var(--s);aspect-ratio:1;border-radius:50%;border:1px solid rgba(229,56,59,var(--o));transform:translate(-50%,-50%);animation:orbit var(--t) linear infinite;animation-direction:var(--dir,normal);pointer-events:none}
+.orb::after{content:"";position:absolute;top:calc(var(--p) / -2);left:calc(50% - var(--p) / 2);width:var(--p);height:var(--p);border-radius:50%;background:var(--red);opacity:var(--po);box-shadow:0 0 calc(var(--p) * 1.4) calc(var(--p) * .3) rgba(229,56,59,.7)}
+.o1{--s:112%;--o:.14;--t:26s;--p:6px;--po:.5}
+.o2{--s:148%;--o:.22;--t:40s;--p:9px;--po:.7;--dir:reverse}
+.o3{--s:186%;--o:.32;--t:58s;--p:13px;--po:.9}
+.o4{--s:226%;--o:.45;--t:80s;--p:8px;--po:1;--dir:reverse}
+.phw .ph{aspect-ratio:auto;display:flex;justify-content:center;-webkit-mask-image:none;mask-image:none}
+.phw .ph img{width:80%;height:auto;aspect-ratio:.7;object-position:50% 8%;border-radius:0;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 15%,#000 58%,transparent 100%),linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 15%,#000 58%,transparent 100%),linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask-composite:intersect}
+.badge{left:-13%}
+@media (max-width:760px){.badge{left:2%}}
+@media (prefers-reduced-motion:reduce){.orb{animation:none}}
+</style>
+<style>
+/* orbits end at the bottom of the photo, so the stats row stays clean */
+.orbs{position:absolute;z-index:0;inset:-100% -300% 0 -300%;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 85%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 85%,transparent 100%)}
+.orbs .orb{top:68%}
+.orbs .o1{--s:16%}
+.orbs .o2{--s:21.14%}
+.orbs .o3{--s:26.57%}
+.orbs .o4{--s:32.29%}
+</style>
+<style>
+/* ===== About stats row: smaller; bottom of About fades red -> green ===== */
+.stats-d{margin-top:18px;padding-top:22px;gap:12px}
+.stats-d b{font-size:clamp(18px,2.3vw,28px);margin-bottom:5px}
+.stats-d span{font-size:12px}
+.stats-d::before{width:56px}
+#about{padding-bottom:44px}
+#about::before{background:radial-gradient(ellipse 42% 56% at 72% 42%,rgba(229,56,59,.30),transparent 70%),radial-gradient(ellipse 45% 60% at 84% 26%,rgba(95,144,120,.22),transparent 70%),radial-gradient(ellipse 60% 24% at 18% 100%,rgba(229,56,59,.18),transparent 72%),radial-gradient(ellipse 70% 30% at 70% 100%,rgba(95,144,120,.32),transparent 72%)}
+#about::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;z-index:1;pointer-events:none;background:linear-gradient(90deg,#e5383b 0%,#e5383b 12%,#86b19a 70%,#4f8168 100%);box-shadow:0 0 26px 5px rgba(134,177,154,.35)}
+</style>
 </head>
 <body>
 <nav class="nav" id="nav" aria-label="Main">
@@ -203,23 +291,26 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
   <div class="hint" id="hint">Scroll down<i></i></div>
 </section>
 <section class="sec" id="about">
-  <div class="bg"></div>
-  <div class="in">
-    <p class="eyebrow rv">About</p>
-    <h2 class="rv">Keeping systems calm,<br>building what’s next.</h2>
-    <p class="lead rv">Placeholder intro. A short line about what you do and what you care about.</p>
-    <div class="about">
-      <div class="rv">
-        <p>This is dummy text. Write two or three sentences about your background, how you solve problems, and the kind of work you want to do more of.</p>
-        <p>A second paragraph can cover what you’re learning right now and what you do outside of work.</p>
-      </div>
-      <div class="stats">
-        <div class="panel stat rv" style="--d:1"><b>3+</b><span>Years of experience</span></div>
-        <div class="panel stat dark rv" style="--d:2"><b>10+</b><span>Projects built</span></div>
-        <div class="panel stat rv" style="--d:3"><b>5k+</b><span>Tickets resolved</span></div>
-        <div class="panel stat rv" style="--d:4"><b>1</b><span>Cloud certification</span></div>
+  <div class="in about-d">
+    <div class="copy">
+      <p class="eyebrow rv">About</p>
+      <h2 class="rv">Keeping systems calm, building what’s <span class="r">next.</span></h2>
+      <p class="rv" style="--d:1">This is dummy text. Write two or three sentences about your background, how you solve problems, and the kind of work you want to do more of. A second line can cover what you’re learning right now.</p>
+      <div class="btns rv" style="--d:2">
+        <a class="btn p" href="#experience">View Experience →</a>
+        <a class="btn s" href="#contact">Contact Me →</a>
       </div>
     </div>
+    <div class="phw rv" style="--d:1"><span class="orbs"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span></span><span class="badge"><i></i>Infrastructure Engineer · Chennai</span>
+    <div class="ph">
+      <img alt="Akash Sriram" src="image/akash.jpeg">
+    </div></div>
+  </div>
+  <div class="in stats-d">
+    <div class="rv"><b>3<i>+</i></b><span>Years of experience</span></div>
+    <div class="rv" style="--d:1"><b>10<i>+</i></b><span>Projects built</span></div>
+    <div class="rv" style="--d:2"><b>5k<i>+</i></b><span>Tickets resolved</span></div>
+    <div class="rv" style="--d:3"><b>1</b><span>Cloud certification</span></div>
   </div>
 </section>
 
@@ -303,7 +394,6 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
   </div>
 </section>
 <footer>© 2026 Akash Sriram · Chennai, India</footer>
-
 <script>
 (function(){
   var h=document.getElementById('hint'),t=false;
@@ -314,22 +404,30 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
 <script>
 (function(){
   // Halftone dots: big and clear at the top of the first screen, shrinking to nothing toward the bottom
-  var c=document.getElementById('dots'),ctx=c.getContext('2d');
-  function draw(){
-    var dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
-    c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-    var sp=Math.max(10,Math.min(16,w/110)),maxR=sp*0.26;
+  var c=document.getElementById('dots'),ctx=c.getContext('2d'),W=0,H=0,dpr=1;
+  var still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){
+    dpr=window.devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;
+    c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);
+  }
+  // the dot grid drifts slowly upward; dots grow as they rise and shrink away toward the bottom
+  function draw(t){
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    var sp=Math.max(10,Math.min(16,W/110)),maxR=sp*0.26;
+    var off=still?0:((t/1000)*7)%sp;
     ctx.fillStyle='#c8c8c8';
-    for(var y=sp/2;y<h;y+=sp){
-      var k=1-y/(h*0.85);if(k<=0)break;
+    for(var y=sp/2-off;y<H;y+=sp){
+      var k=Math.min(1,1-y/(H*0.85));if(k<=0)break;
       var r=maxR*Math.pow(k,1.25);if(r<0.3)continue;
       ctx.beginPath();
-      for(var x=sp/2;x<w;x+=sp){ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.2832)}
+      for(var x=sp/2;x<W;x+=sp){ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.2832)}
       ctx.fill();
     }
   }
-  draw();window.addEventListener('resize',draw);
+  function loop(t){if(window.scrollY<H)draw(t);requestAnimationFrame(loop)}
+  size();draw(0);
+  window.addEventListener('resize',function(){size();draw(performance.now())});
+  if(!still)requestAnimationFrame(loop);
 })();
 </script>
 <script>
@@ -340,14 +438,6 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
   window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(chk)}},{passive:true});
   window.addEventListener('resize',chk);
   chk();
-})();
-</script>
-<script>
-(function(){
-  var els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
-  els.forEach(function(e){io.observe(e)});
 })();
 </script>
 <script>
@@ -371,6 +461,82 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
   document.documentElement.addEventListener('pointerleave',function(){tgt=0;go()});
   window.addEventListener('pointerup',function(e){if(e.pointerType==='touch'){tgt=0;go()}});
   window.addEventListener('blur',function(){tgt=0;go()});
+})();
+</script>
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script>
+(function(){
+  // One scroll gesture glides to the next section: Card -> About -> Experience. After Experience, scrolling is normal.
+  var ab=document.getElementById('about'),ex=document.getElementById('experience');
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=reduce?1:1000;
+  var busy=false,lockUntil=0,ty=null,lastWheel=0,blockStream=false;
+  function top(el){return el.getBoundingClientRect().top+window.scrollY}
+  function stops(){
+    var vh=window.innerHeight,at=top(ab),ah=ab.offsetHeight,s=[0,at];
+    if(ah>vh+8)s.push(at+ah-vh); // middle stop: scroll a little further so the stats row is fully visible
+              // About taller than the screen: one extra stop to see its bottom
+    s.push(top(ex));
+    return s;
+  }
+  function go(t){
+    busy=true;lockUntil=performance.now()+DUR+450;
+    var y0=window.scrollY,d=t-y0,t0=null;
+    function f(ts){
+      if(t0===null)t0=ts;
+      var p=Math.min(1,(ts-t0)/DUR),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      window.scrollTo({top:y0+d*e,behavior:'instant'});
+      if(p<1)requestAnimationFrame(f);else busy=false;
+    }
+    requestAnimationFrame(f);
+  }
+  // returns true when the gesture was used for a snap (so the browser's own scroll is blocked)
+  function step(dir){
+    var y=window.scrollY,s=stops(),last=s[s.length-1],t=null,i;
+    if(dir>0){
+      if(y>=last-4)return false;
+      for(i=0;i<s.length;i++){if(s[i]>y+4){t=s[i];break}}
+    }else{
+      if(y>last+4||y<=4)return false;
+      for(i=s.length-1;i>=0;i--){if(s[i]<y-4){t=s[i];break}}
+    }
+    if(t===null)return false;
+    if(!busy)go(t);
+    return true;
+  }
+  window.addEventListener('wheel',function(e){
+    if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    var now=performance.now(),gap=now-lastWheel;lastWheel=now;
+    if(now<lockUntil){e.preventDefault();return}
+    if(blockStream){if(gap<90){e.preventDefault();return}blockStream=false} // ignore trackpad momentum left over from the previous swipe
+    if(Math.abs(e.deltaY)<4)return;
+    if(step(e.deltaY>0?1:-1)){e.preventDefault();blockStream=true}
+  },{passive:false});
+  window.addEventListener('touchstart',function(e){ty=e.touches[0].clientY},{passive:true});
+  window.addEventListener('touchmove',function(e){
+    if(ty===null)return;
+    var dy=ty-e.touches[0].clientY,dir=dy>0?1:-1;
+    var y=window.scrollY,last=stops().slice(-1)[0];
+    var inRange=dir>0?y<last-4:(y<=last+4&&y>4);
+    if(inRange&&e.cancelable)e.preventDefault();
+    if(Math.abs(dy)>45){ty=null;if(!busy&&performance.now()>=lockUntil)step(dir)}
+  },{passive:false});
+  window.addEventListener('touchend',function(){ty=null},{passive:true});
+  window.addEventListener('keydown',function(e){
+    var k=e.key,dir=0;
+    if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))dir=1;
+    else if(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))dir=-1;
+    if(!dir)return;
+    if(e.repeat){e.preventDefault();return}
+    if(performance.now()<lockUntil){e.preventDefault();return}
+    if(step(dir))e.preventDefault();
+  });
 })();
 </script>
 </body>
