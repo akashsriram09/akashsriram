@@ -223,9 +223,18 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
   .panel{background:rgba(255,255,255,.95)}
   #stack .panel{background:rgba(18,15,13,.78)}
   .badge{background:rgba(22,25,22,.9)}
-  .orb{animation:none!important}
   #stack .bg{filter:none}
   .panel,.rv{will-change:auto}
+}
+</style>
+<style>
+/* ===== Phones: orbits keep moving, one-swipe snap uses native scroll-snap ===== */
+.orb{will-change:transform}
+.orbs{-webkit-mask-image:none;mask-image:none;clip-path:inset(0)}
+@media (hover:none) and (pointer:coarse){
+  html.snap{scroll-snap-type:y mandatory;scroll-padding-top:0}
+  .hero,#about,#experience{scroll-snap-align:start}
+  .hero,#about{scroll-snap-stop:always}
 }
 </style>
 </head>
@@ -495,6 +504,17 @@ footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));text-align
   window.addEventListener('resize',place);
   window.addEventListener('load',place);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+})();
+</script>
+<script>
+(function(){
+  // Touch screens: card -> About -> Experience snaps with the browser's own scroll-snap (smooth, one swipe each). After Experience, normal scrolling.
+  if(!window.matchMedia('(hover:none) and (pointer:coarse)').matches)return;
+  var root=document.documentElement,ex=document.getElementById('experience'),t=false;
+  function chk(){t=false;root.classList.toggle('snap',window.scrollY<ex.getBoundingClientRect().top+window.scrollY-2)}
+  window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(chk)}},{passive:true});
+  window.addEventListener('resize',chk);
+  chk();
 })();
 </script>
 </body>
